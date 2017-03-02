@@ -1,6 +1,12 @@
 ```java
-map.addUIEventHandler(UIEventType.click, (JSObject obj) -> {
-    LatLong ll = new LatLong((JSObject) obj.getMember("latLng"));
-    System.out.println("LatLong: lat: " + ll.getLatitude() + " lng: " + ll.getLongitude());
-});
+        MapOptions mapOptions = new MapOptions();
+
+        mapOptions.center(new LatLong(47.6097, -122.3331))
+                .mapType(MapTypeIdEnum.ROADMAP)
+                .zoom(9);
+        GoogleMap map = googleMapView.createMap(mapOptions, false);
+
+        map.addMouseEventHandler(UIEventType.click, (GMapMouseEvent event) -> {
+            LatLong latLong = event.getLatLong();
+        });
 ```
